@@ -157,6 +157,9 @@ class CompanyController extends Controller implements HasMiddleware
     public function store(Request $request, CompanyProvisioner $provisioner, CompanySubscription $subs): RedirectResponse
     {
         $data = $request->validate([
+            'contract_term' => 'nullable|in:month_to_month,12,24,36',
+            'contract_starts_on' => 'nullable|date',
+            'agreement_required' => 'nullable|boolean',
             'company_name' => 'required|string|max:150',
             'registration_number' => 'nullable|string|max:60',
             'admin_name' => 'required|string|max:150',

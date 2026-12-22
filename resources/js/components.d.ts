@@ -28,6 +28,7 @@ declare module 'vue' {
     CardStatisticsTarget: typeof import('./@core/components/cards/CardStatisticsTarget.vue')['default']
     CardStatisticsVertical: typeof import('./@core/components/cards/CardStatisticsVertical.vue')['default']
     CardStatisticsVerticalSimple: typeof import('./@core/components/CardStatisticsVerticalSimple.vue')['default']
+    ClientAgreementReminder: typeof import('./Components/Shared/ClientAgreementReminder.vue')['default']
     CompanySwitchNotice: typeof import('./Components/Tenancy/CompanySwitchNotice.vue')['default']
     ConfirmDialog: typeof import('./Components/ConfirmDialog.vue')['default']
     CopilotWidget: typeof import('./Components/AI/CopilotWidget.vue')['default']

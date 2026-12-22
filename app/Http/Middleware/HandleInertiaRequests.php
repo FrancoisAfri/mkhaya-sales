@@ -30,6 +30,9 @@ class HandleInertiaRequests extends Middleware
         $user = $request->user();
 
         return array_merge(parent::share($request), [
+            // The client agreement: only for the company owner, until they sign. `remind` is false after they chose
+            // "remind me next time" during this sign-in; every sign-in clears that choice (AppServiceProvider).
+            'clientAgreement' => fn () => $this->resolveClientAgreement($user, $request),
             /*
              * Which edition this installation is.
              *
@@ -167,6 +170,21 @@ class HandleInertiaRequests extends Middleware
      * Platform admins always qualify (incl. when impersonating). Only owners may
      * manage the subscription and usage/billing.
      */
+    private function resolveClientAgreement(?User $user, Request $request): ?array
+    {
+        try {
+            $company = app(\App\Core\Legal\ClientAgreement::class)->dueFor($user);
+        } catch (\Throwable) {
+            return null;
+        }
+        if (! $company) {
+            return null;
+        }
+        $later = $request->hasSession() && $request->session()->get('client_agreement_later') === true;
+
+        return ['due' => true, 'company' => $company->name, 'remind' => ! $later];
+    }
+
     private function isCompanyOwner(?User $user): bool
     {
         if (! $user) {

@@ -128,6 +128,15 @@ Route::prefix('platform/payment-settings')->name('tenancy.payment-settings.')->m
 
 // Platform admin — Mkhaya's own Yodlee subscription, which every tenant's bank feed runs through.
 
+// Platform admin — client agreements: terms, who signed, signed copies (copied from Mkhaya Hub).
+Route::prefix('platform/agreements')->name('tenancy.agreements.')->middleware('platform.admin')->group(function () {
+    Route::get('/', [\App\Core\Legal\ClientAgreementController::class, 'index'])->name('index');
+    Route::put('/provider', [\App\Core\Legal\ClientAgreementController::class, 'updateProvider'])->name('provider');
+    Route::put('/{company}', [\App\Core\Legal\ClientAgreementController::class, 'update'])->whereNumber('company')->name('update');
+    Route::post('/require-all', [\App\Core\Legal\ClientAgreementController::class, 'requireAll'])->name('require-all');
+    Route::get('/{company}/preview', [\App\Core\Legal\ClientAgreementController::class, 'preview'])->name('preview');
+});
+
 // Platform super-admin — tenant (company) management + impersonation (Phase F).
 Route::prefix('platform/companies')->name('tenancy.companies.')->middleware('platform.admin')->group(function () {
     Route::get('/',                          [CompanyController::class, 'index'])->name('index');

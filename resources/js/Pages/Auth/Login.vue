@@ -492,6 +492,8 @@ export default {
                                             class="d-block w-100"
                                             alt="IT Support"
                                         />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">IT Support Services</div><div class="mkhaya-caption__text">Keeping your business running.</div></div>
                                         <div class="carousel-overlay">
                                             <span>Visit Website</span>
                                         </div>
@@ -507,6 +509,8 @@ export default {
                                             class="d-block w-100"
                                             alt="Website"
                                         />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">Website Design</div><div class="mkhaya-caption__text">Websites that bring in business.</div></div>
                                         <div class="carousel-overlay">
                                             <span>Visit Website</span>
                                         </div>
@@ -522,6 +526,8 @@ export default {
                                             class="d-block w-100"
                                             alt="Custom Solutions"
                                         />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">Digital Custom Solutions</div><div class="mkhaya-caption__text">Custom development and mobile applications.</div></div>
                                         <div class="carousel-overlay">
                                             <span>Visit Website</span>
                                         </div>
@@ -537,6 +543,8 @@ export default {
                                             class="d-block w-100"
                                             alt="Mkhaya Move"
                                         />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">Mkhaya Move</div><div class="mkhaya-caption__text">Smart shuttle and transport management.</div></div>
                                         <div class="carousel-overlay">
                                             <span>Visit Website</span>
                                         </div>
@@ -544,14 +552,50 @@ export default {
                                 </div>
                                 <div class="carousel-item">
                                     <a
-                                        href="https://mkhayamk.co.za/optimate/"
+                                        href="https://mkhayamk.co.za/mkhaya-hub-erp/"
                                         target="_blank"
                                     >
                                         <img
-                                            src="/images/Optimate.jpeg"
+                                            src="/images/Mkhaya Hub.jpeg"
                                             class="d-block w-100"
-                                            alt="Optimate"
+                                            alt="Mkhaya Hub"
                                         />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">Mkhaya Hub</div><div class="mkhaya-caption__text">One platform for your entire organisation.</div></div>
+                                        <div class="carousel-overlay">
+                                            <span>Visit Website</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="carousel-item">
+                                    <a
+                                        href="https://mkhayamk.co.za/mkhaya-medic-practice-management-system/"
+                                        target="_blank"
+                                    >
+                                        <img
+                                            src="/images/Mkhaya Medic.jpeg"
+                                            class="d-block w-100"
+                                            alt="Mkhaya Medic"
+                                        />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">Mkhaya Medic</div><div class="mkhaya-caption__text">Practice management for medical practices.</div></div>
+                                        <div class="carousel-overlay">
+                                            <span>Visit Website</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="carousel-item">
+                                    <a
+                                        href="https://mkhayamk.co.za/vendora/"
+                                        target="_blank"
+                                    >
+                                        <img
+                                            src="/images/Vendora.jpeg"
+                                            class="d-block w-100"
+                                            alt="Vendora"
+                                        />
+
+                                        <div class="mkhaya-caption"><div class="mkhaya-caption__title">Vendora</div><div class="mkhaya-caption__text">AI-powered smart POS and facial recognition.</div></div>
                                         <div class="carousel-overlay">
                                             <span>Visit Website</span>
                                         </div>

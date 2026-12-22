@@ -42,6 +42,9 @@ class CompanyProvisioner
                 'founding_customer' => $foundingLock !== null,
                 'price_locked_until' => $foundingLock?->toDateString(),
                 'trial_ends_at' => $activeFromDayOne ? null : now()->addDays($trialDays),
+                // The client agreement: its term (Schedule 1).
+                'contract_term' => $data['contract_term'] ?? 'month_to_month',
+                'contract_starts_on' => $data['contract_starts_on'] ?? now()->toDateString(),
             ]);
 
             $user = User::create([
@@ -56,7 +59,8 @@ class CompanyProvisioner
 
             // Record the admin user as the company OWNER (created_by). Only the owner
             // may manage the subscription + usage/billing — ordinary users can't.
-            $company->update(['created_by' => $user->id]);
+            // The admin created here owns the company and signs the client agreement for it (unless switched off).
+            $company->forceFill(['created_by' => $user->id, 'agreement_required' => (bool) ($data['agreement_required'] ?? true)])->save();
 
             if (method_exists($user, 'assignRole')) {
                 try {

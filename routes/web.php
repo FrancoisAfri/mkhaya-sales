@@ -120,3 +120,11 @@ Route::post('/share/{token}/query', [\App\Modules\Sales\Http\Controllers\BIShare
 Route::post('/auth/sso/discover', [\App\Core\Auth\Controllers\SsoController::class, 'discover'])->name('sso.discover');
 Route::get('/auth/sso/redirect', [\App\Core\Auth\Controllers\SsoController::class, 'redirect'])->name('sso.redirect');
 Route::get('/auth/sso/callback', [\App\Core\Auth\Controllers\SsoController::class, 'callback'])->name('sso.callback');
+
+// The client agreement — the company owner signs it in the app (reminded at every sign-in until they do).
+Route::middleware(['web', 'auth'])->group(function () {
+    Route::get('/agreement', [\App\Core\Legal\ClientAgreementController::class, 'show'])->name('client-agreement.show');
+    Route::post('/agreement', [\App\Core\Legal\ClientAgreementController::class, 'sign'])->middleware('throttle:10,1')->name('client-agreement.sign');
+    Route::post('/agreement/later', [\App\Core\Legal\ClientAgreementController::class, 'later'])->name('client-agreement.later');
+    Route::get('/agreement/{uuid}/pdf', [\App\Core\Legal\ClientAgreementController::class, 'pdf'])->whereUuid('uuid')->name('client-agreement.pdf');
+});

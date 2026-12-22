@@ -225,5 +225,22 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return redirect()->to($target);
         });
+
+        // Every other error ends on the branded Mkhaya page (or, inside the app, a message on
+        // the page the person was on): never the bare "Oops! An Error Occurred". API routes and
+        // JSON callers keep their own shape. Laravel keeps one respond callback: this is it.
+        // The same App\Support\FriendlyErrors is in every Mkhaya app.
+        $exceptions->respond(\App\Support\FriendlyErrors::after());
+
+        // While an update is put live the screens are being rebuilt (npm run build empties
+        // public/build): a calm "back in a moment" page that reloads itself once the build
+        // is there. Shown even with debug on.
+        $exceptions->render(function (\Illuminate\Foundation\ViteException $e, Request $request) {
+            if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => 'The system is being updated. Please try again in a minute.'], 503);
+            }
+
+            return response()->view('errors.maintenance', [], 503)->header('Retry-After', '30');
+        });
     })
     ->create();

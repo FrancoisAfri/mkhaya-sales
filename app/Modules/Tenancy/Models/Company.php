@@ -30,6 +30,7 @@ class Company extends Model
         'trial_ends_at', 'approved_at', 'suspended_at', 'suspended_reason', 'created_by', 'demo_reseller_id', 'demo_status', 'demo_note', 'demo_built_at',
         'white_label', 'reseller_id', 'trial_alert_stage', 'trial_alert_ends_at',
         'managed_by_practice_id',
+        'contract_term', 'contract_starts_on', 'agreement_required',
     ];
 
     // Archive fields (archived_at, purge_after, purged_at, converted_to_reseller_id) are set only by
@@ -37,6 +38,8 @@ class Company extends Model
 
     protected $casts = [
         'trial_ends_at' => 'datetime',
+        'contract_starts_on' => 'date',
+        'agreement_required' => 'boolean',
         'trial_alert_ends_at' => 'date',
         'trial_alert_stage' => 'integer',
         'approved_at' => 'datetime',

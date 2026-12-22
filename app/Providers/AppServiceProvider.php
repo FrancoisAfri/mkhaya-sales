@@ -114,6 +114,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Client agreement: "remind me next time" lasts one sign-in — every new sign-in reminds the owner again.
+        Event::listen(\Illuminate\Auth\Events\Login::class, function () {
+            try {
+                if (app()->bound('session') && request()->hasSession()) {
+                    request()->session()->forget('client_agreement_later');
+                }
+            } catch (\Throwable) {
+                // never block a sign-in
+            }
+        });
 
         // Database-backed file storage: the 'database' filesystem driver stores
         // uploads in the tenant_files table (tenant-scoped by RLS) instead of disk.

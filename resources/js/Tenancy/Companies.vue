@@ -245,7 +245,10 @@ function toggleWhiteLabel(c: Company) {
         <h2 class="text-h5 mb-0">Companies</h2>
         <div class="text-caption text-medium-emphasis">Manage every company, their plan, status and billing.</div>
       </div>
-      <VBtn color="primary" prepend-icon="tabler-plus" @click="openNew">New company</VBtn>
+      <div class="d-flex flex-wrap gap-2">
+        <VBtn variant="tonal" prepend-icon="tabler-file-certificate" href="/platform/agreements">Client agreements</VBtn>
+        <VBtn color="primary" prepend-icon="tabler-plus" @click="openNew">New company</VBtn>
+      </div>
     </div>
 
     <VRow class="mb-2">

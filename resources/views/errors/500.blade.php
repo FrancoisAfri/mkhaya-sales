@@ -1,0 +1,1 @@
+@include('errors.maintenance', ['heading' => 'Something went wrong on our side', 'message' => 'Sorry — this page could not load just now. Our team is notified. This page will try again by itself and open as soon as it works.'])

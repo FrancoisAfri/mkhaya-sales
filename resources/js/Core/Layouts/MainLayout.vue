@@ -4,6 +4,7 @@ import { usePage, useForm, Link } from '@inertiajs/vue3'
 import { syncQueue, pendingCountForUser, useOfflineQueue } from '@/composables/useOfflineQueue'
 import { useI18n } from 'vue-i18n'
 import { useTheme } from 'vuetify'
+import ClientAgreementReminder from '@/Components/Shared/ClientAgreementReminder.vue'
 import { HorizontalNavLayout, VerticalNavLayout } from '@/@layouts/components'
 import Footer from '@/Core/Components/Footer.vue'
 import OfflineBanner from '@/Components/OfflineBanner.vue'
@@ -450,6 +451,9 @@ const globalThemePrimary = computed(() => {
               <Link href="/settings/theme" class="d-flex align-center gap-x-3 px-4 py-2 text-body-2 text-high-emphasis text-decoration-none hover-bg" @click="userMenuOpen = false">
                 <VIcon size="16" color="grey-darken-1">mdi-palette</VIcon>Theme Settings
               </Link>
+              <Link v-if="authUser?.is_company_owner && authUser?.company_id && !authUser?.is_platform_admin" href="/agreement" class="d-flex align-center gap-x-3 px-4 py-2 text-body-2 text-high-emphasis text-decoration-none hover-bg" @click="userMenuOpen = false">
+                <VIcon size="16" color="grey-darken-1">mdi-file-sign</VIcon>Client agreement
+              </Link>
               <Link v-if="(authUser?.is_company_owner && authUser?.company_id) || impersonating" href="/subscription" class="d-flex align-center gap-x-3 px-4 py-2 text-body-2 text-high-emphasis text-decoration-none hover-bg" @click="userMenuOpen = false">
                 <VIcon size="16" color="grey-darken-1">mdi-card-account-details-outline</VIcon>Manage Subscription
               </Link>
@@ -743,6 +747,7 @@ const globalThemePrimary = computed(() => {
       <span v-else-if="companyTrial.days_left === 1">Your free trial ends <strong>tomorrow</strong>. Contact Mkhaya to activate your subscription.</span>
       <span v-else>Your free trial ends <strong>today</strong>. Contact Mkhaya to activate your subscription.</span>
     </div>
+    <ClientAgreementReminder />
   </v-app>
 </template>
 
