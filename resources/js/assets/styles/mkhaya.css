@@ -61,3 +61,78 @@ footer.bg-\[\#020d31\] img { width: 24px !important; height: 24px !important; }
 
 /* Open nav groups: no grey slab, just the purple label. */
 .layout-vertical-nav .nav-group.open > .nav-group-label, .layout-vertical-nav .nav-group.active > .nav-group-label { background: transparent !important; color: var(--mk-purple) !important; }
+
+/* ── Phones (under 600px): nothing is wider than the screen ─────────────────────────────────
+   Shared rules so every screen behaves on a phone, rather than fixing pages one by one:
+   side panels (many are 420–640px wide) and dialogs fit the screen; action rows wrap; button
+   groups and raw tables scroll inside themselves instead of dragging the page sideways; media and
+   long words/links fit; page padding and big headings shrink. */
+@media (max-width: 599px) {
+  .v-navigation-drawer { max-width: 100vw !important; }
+  .v-dialog > .v-overlay__content { max-width: calc(100vw - 16px) !important; margin: 8px !important; }
+  .v-dialog > .v-overlay__content > .v-card { border-radius: 16px !important; }
+  .v-card-actions, .v-toolbar__content, .v-alert__content { flex-wrap: wrap; row-gap: 8px; }
+  .v-toolbar__content { height: auto !important; min-height: 56px; }
+  .v-btn-group, .v-btn-toggle { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .layout-page-content :not(.v-table__wrapper) > table { display: block; max-width: 100%; overflow-x: auto; }
+  .layout-page-content img, .layout-page-content video, .layout-page-content iframe, .layout-page-content canvas, .layout-page-content svg:not(.v-icon__svg) { max-width: 100%; }
+  .layout-page-content .v-card-text, .layout-page-content .v-card-title, .layout-page-content .v-list-item-title, .layout-page-content .v-list-item-subtitle, .layout-page-content .v-alert, .layout-page-content p { overflow-wrap: anywhere; }
+  /* Not in tables: "anywhere" lets a column shrink to one letter per line. Whole words there, and the table scrolls in its own box. */
+  .layout-page-content table :is(th, td), .layout-page-content table :is(th, td) :is(p, .v-chip__content) { overflow-wrap: normal !important; word-break: normal; }
+  .layout-page-content table th { white-space: nowrap; }
+  /* Columns take their natural width, long text capped (not cells that hold a field), so a date stays on one line and rows stay short. */
+  .layout-page-content .v-table__wrapper > table { width: max-content; min-width: 100%; }
+  .layout-page-content .v-table__wrapper > table > * > tr > :is(th, td):not(:has(.v-input)) { max-width: 260px; }
+  .layout-page-content table .v-chip { max-width: none; white-space: nowrap; }
+  .layout-page-content table .v-chip__content { white-space: nowrap; }
+  .v-card-title { white-space: normal !important; }
+  .v-container, .layout-page-content .pa-6, .layout-page-content .pa-8 { padding-left: 12px !important; padding-right: 12px !important; }
+  .text-h3 { font-size: 1.75rem !important; line-height: 2.1rem !important; }
+  .text-h4 { font-size: 1.45rem !important; line-height: 1.9rem !important; }
+  .v-tabs { max-width: 100%; }
+  .v-data-table, .v-table { max-width: 100%; }
+  .layout-page-content { overflow-x: clip; }
+}
+@media (max-width: 599px) {
+  /* A row that holds buttons (page headers, toolbars, filters) wraps to a second line rather than running off the screen. */
+  .layout-page-content .d-flex:has(> .v-btn), .layout-page-content .d-flex:has(> .v-btn-group), .layout-page-content .d-flex:has(> a > .v-btn) { flex-wrap: wrap; row-gap: 8px; }
+  /* Page headers: the title takes its own line when the buttons need the room. */
+  .layout-page-content .d-flex:has(> .v-btn) > h1, .layout-page-content .d-flex:has(> .v-btn) > h2, .layout-page-content .d-flex:has(> .v-btn) > div:first-child { min-width: 0; }
+}
+@media (max-width: 599px) {
+  /* Fields given a fixed width (filters, pickers) never run past their container. */
+  .layout-page-content .v-input, .layout-page-content .v-field { max-width: 100%; }
+}
+/* Tablets and iPads: a row's 12px gutter overhang must not make the whole page scroll sideways. */
+@media (max-width: 1279px) {
+  .layout-page-content { overflow-x: clip; }
+}
+
+/* ── Phones: Mkhaya Sales ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 599px) {
+  /* Amounts and dates stay on one line; a long name is the only thing that wraps. */
+  .layout-page-content table :is(td, th).text-end, .layout-page-content table :is(td, th).v-data-table-column--align-end { white-space: nowrap; }
+  .layout-page-content .v-table__wrapper { -webkit-overflow-scrolling: touch; }
+  /* Filters in a row get a readable width each and move to the next line, instead of shrinking to one letter. */
+  .layout-page-content .d-flex:not(.flex-column):has(> .v-input) { flex-wrap: wrap; row-gap: 8px; }
+  .layout-page-content .d-flex:not(.flex-column) > .v-input:not(.v-switch):not(.v-checkbox):not(.v-input--plain-underlined) { flex: 1 1 150px; min-width: min(150px, 100%); max-width: 100% !important; }
+  /* Say the whole sentence under a title. */
+  .v-card-subtitle { white-space: normal !important; -webkit-line-clamp: unset !important; }
+  /* Number cards two across: the figure fits its card. */
+  .layout-page-content .v-col-6 :is(.text-h5, .text-h6) { font-size: 1.02rem !important; line-height: 1.5rem !important; }
+  /* The assistant button never sits on the last line of a page. */
+  .layout-page-content { padding-bottom: 64px; }
+  .v-data-table-footer { padding: 8px 4px; justify-content: center; }
+  /* Finger-sized small buttons. */
+  .layout-page-content .v-btn--size-small:not(.v-btn--icon) { min-height: 34px; }
+}
+/* Headings and figures on a solid brand colour take that colour's text, not dark ink. */
+:is(.bg-primary, .bg-secondary, .bg-success, .bg-error, .bg-info) :is(h1, h2, h3, h4, .text-h3, .text-h4, .text-h5, .text-h6, .v-card-title) { color: inherit; }
+.v-avatar.bg-primary :is(.text-h3, .text-h4, .text-h5, .text-h6, span) { color: #fff; }
+/* Phones: the assistant button steps aside while a dialog or side panel is open. */
+@media (max-width: 599px) {
+  body:has(.v-overlay--active.v-dialog) .copilot-trigger, body:has(.v-navigation-drawer--temporary.v-navigation-drawer--active) .copilot-trigger { display: none; }
+  /* A soft edge shows there is more of a table to swipe to. */
+  .layout-page-content .v-table__wrapper { background: linear-gradient(to right, #fff 40%, rgba(255,255,255,0)) 0 0 / 32px 100% no-repeat local, linear-gradient(to left, #fff 40%, rgba(255,255,255,0)) 100% 0 / 32px 100% no-repeat local, linear-gradient(to right, rgba(106,13,173,.14), rgba(106,13,173,0)) 0 0 / 14px 100% no-repeat scroll, linear-gradient(to left, rgba(106,13,173,.14), rgba(106,13,173,0)) 100% 0 / 14px 100% no-repeat scroll; }
+  .v-theme--dark .layout-page-content .v-table__wrapper { background: none; }
+}

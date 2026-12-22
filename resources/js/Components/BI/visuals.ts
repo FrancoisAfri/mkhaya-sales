@@ -217,7 +217,7 @@ export function buildOption(type: string, d: any): any {
     }
     case 'radar': {
       const max = series.map((s: any) => Math.max(1, ...s.data) * 1.1)
-      return { color: PALETTE, tooltip: {}, legend: { bottom: 0, icon: 'circle', itemWidth: 8 }, radar: { indicator: series.map((s: any, i: number) => ({ name: s.name, max: max[i] })), radius: '62%', splitArea: { areaStyle: { color: ['#FBFAFE', '#fff'] } } },
+      return { color: PALETTE, tooltip: {}, legend: { bottom: 0, icon: 'circle', itemWidth: 8 }, radar: { indicator: series.map((s: any, i: number) => ({ name: s.name, max: max[i] })), radius: '58%', axisName: { width: 76, overflow: 'break', lineHeight: 13, fontSize: 11 }, splitArea: { areaStyle: { color: ['#FBFAFE', '#fff'] } } },
         series: [{ type: 'radar', data: d.categories.slice(0, 6).map((c: string, i: number) => ({ name: c, value: series.map((s: any) => s.data[i] ?? 0), areaStyle: { opacity: .12 } })) }] }
     }
     case 'histogram': return base({ legend: { show: false }, tooltip: { trigger: 'axis', formatter: (ps: any[]) => `${fmt(d.bins[ps[0].dataIndex], 'currency', false)} – ${fmt(d.bins[ps[0].dataIndex] + d.width, 'currency', false)}<br><b>${ps[0].value}</b> ${d.entity}s` },

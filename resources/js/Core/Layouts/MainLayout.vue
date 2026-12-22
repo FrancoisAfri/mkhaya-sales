@@ -789,9 +789,23 @@ const globalThemePrimary = computed(() => {
   gap: 0.5rem;
 }
 
+@media (max-width: 599px) {
+  :deep(.navbar-content-container) {
+    padding: 0 0.5rem;
+    gap: 0.25rem;
+  }
+}
+
 :deep(.layout-page-content) {
   flex: 1;
   padding: 0;
   background: rgb(var(--v-theme-background));
+}
+</style>
+
+<style>
+/* Phones: the theme-settings cog sits over the page content (dark mode is in the "more" menu); it stays on bigger screens. */
+@media (max-width: 599px) {
+  .app-customizer-toggler { display: none !important; }
 }
 </style>

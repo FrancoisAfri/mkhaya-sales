@@ -48,12 +48,14 @@ const statusColor: Record<string, string> = { achieved: 'success', on_track: 'in
 
     <VRow>
       <VCol cols="12" md="3">
-        <VCard elevation="0" border rounded="lg" class="mb-4" title="Standard reports">
+        <!-- Phones: one picker instead of a list longer than the screen, so the report itself is in view. -->
+        <VSelect class="d-md-none" :model-value="report.key ?? null" :items="catalogue" item-value="key" item-title="title" label="Report" variant="outlined" density="comfortable" hide-details @update:model-value="open" />
+        <VCard elevation="0" border rounded="lg" class="mb-4 d-none d-md-block" title="Standard reports">
           <VList density="compact" nav>
             <VListItem v-for="r in catalogue" :key="r.key" :title="r.title" :active="report.key === r.key" color="primary" @click="open(r.key)" />
           </VList>
         </VCard>
-        <VCard v-if="saved.length" elevation="0" border rounded="lg" title="Saved reports">
+        <VCard v-if="saved.length" elevation="0" border rounded="lg" title="Saved reports" class="mt-3 mt-md-0">
           <VList density="compact" nav>
             <VListItem v-for="s in saved" :key="s.id" :title="s.name" :subtitle="s.shared ? 'shared' : ''" @click="router.get('/sales/reports', { ...filters, saved: s.id })">
               <template #append><VBtn icon="tabler-x" size="x-small" variant="text" @click.stop="router.delete(`/sales/reports/saved/${s.id}`)" /></template>

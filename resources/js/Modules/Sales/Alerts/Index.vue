@@ -100,7 +100,7 @@ const flash = computed(() => page.props.flash ?? {})
 .al-eyebrow { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #6A0DAD; }
 .al-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.6px; color: #16161F; }
 .al-sub { margin: 4px 0 0; font-size: 13px; color: #8A8A99; max-width: 680px; }
-.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
 .al-card { background: #fff; border: 1px solid #EEEEF3; border-radius: 18px; padding: 18px 20px; }
 .al-card.off { opacity: .6; }
 .al-card h3 { margin: 0; font-size: 16px; font-weight: 700; color: #16161F; } .al-card p { margin: 2px 0 0; font-size: 13px; color: #5B5B6E; }

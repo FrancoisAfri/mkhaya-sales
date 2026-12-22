@@ -93,13 +93,13 @@ Route::prefix('sales')->name('sales.')->middleware(\App\Modules\Sales\Http\Middl
     Route::put('targets/matrix/{id}', [TargetController::class, 'saveRule'])->whereNumber('id')->name('targets.matrix.update');
     Route::delete('targets/matrix/{id}', [TargetController::class, 'deleteRule'])->whereNumber('id')->name('targets.matrix.destroy');
     Route::post('targets', [TargetController::class, 'store'])->name('targets.store');
-    Route::get('targets/{target}', [TargetController::class, 'show'])->name('targets.show');
-    Route::put('targets/{target}', [TargetController::class, 'update'])->name('targets.update');
-    Route::post('targets/{target}/submit', [TargetController::class, 'submit'])->name('targets.submit');
-    Route::post('targets/{target}/decide', [TargetController::class, 'decide'])->name('targets.decide');
-    Route::post('targets/{target}/revise', [TargetController::class, 'revise'])->name('targets.revise');
-    Route::post('targets/{target}/allocate', [TargetController::class, 'allocate'])->name('targets.allocate');
-    Route::post('targets/{target}/archive', [TargetController::class, 'archive'])->name('targets.archive');
+    Route::get('targets/{target}', [TargetController::class, 'show'])->whereUuid('target')->name('targets.show');
+    Route::put('targets/{target}', [TargetController::class, 'update'])->whereUuid('target')->name('targets.update');
+    Route::post('targets/{target}/submit', [TargetController::class, 'submit'])->whereUuid('target')->name('targets.submit');
+    Route::post('targets/{target}/decide', [TargetController::class, 'decide'])->whereUuid('target')->name('targets.decide');
+    Route::post('targets/{target}/revise', [TargetController::class, 'revise'])->whereUuid('target')->name('targets.revise');
+    Route::post('targets/{target}/allocate', [TargetController::class, 'allocate'])->whereUuid('target')->name('targets.allocate');
+    Route::post('targets/{target}/archive', [TargetController::class, 'archive'])->whereUuid('target')->name('targets.archive');
 
     // BI dashboards and builder
     Route::get('bi', [BIController::class, 'index'])->name('bi.index');

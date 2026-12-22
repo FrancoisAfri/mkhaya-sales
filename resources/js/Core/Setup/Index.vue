@@ -201,28 +201,28 @@ const onCancel = () => window.history.back()
                 <span class="preview-regular">{{ form.header_acronym_bold }}</span>
               </div>
               <VRow dense>
-                <VCol cols="6">
+                <VCol cols="12" sm="6">
                   <div class="field-group">
                     <label class="field-label">{{ t('name_bold') }} <span class="required">*</span></label>
                     <VTextField v-model="form.header_name_bold" :rules="[requiredValidator]"
                       :error-messages="form.errors.header_name_bold" variant="outlined" density="compact" class="field-input" />
                   </div>
                 </VCol>
-                <VCol cols="6">
+                <VCol cols="12" sm="6">
                   <div class="field-group">
                     <label class="field-label">{{ t('acronym_bold') }} <span class="required">*</span></label>
                     <VTextField v-model="form.header_acronym_bold" :rules="[requiredValidator]"
                       :error-messages="form.errors.header_acronym_bold" variant="outlined" density="compact" class="field-input" />
                   </div>
                 </VCol>
-                <VCol cols="6">
+                <VCol cols="12" sm="6">
                   <div class="field-group">
                     <label class="field-label">{{ t('name_regular') }} <span class="required">*</span></label>
                     <VTextField v-model="form.header_name_regular" :rules="[requiredValidator]"
                       :error-messages="form.errors.header_name_regular" variant="outlined" density="compact" class="field-input" />
                   </div>
                 </VCol>
-                <VCol cols="6">
+                <VCol cols="12" sm="6">
                   <div class="field-group">
                     <label class="field-label">{{ t('acronym_regular') }} <span class="required">*</span></label>
                     <VTextField v-model="form.header_acronym_regular" :rules="[requiredValidator]"

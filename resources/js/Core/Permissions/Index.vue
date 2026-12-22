@@ -111,7 +111,7 @@ function doDelete() {
           </VCardText>
         </VCard>
       </VCol>
-      <VCol v-for="([prefix, count]) in categoryCards" :key="prefix" cols="6" sm="4" lg="3">
+      <VCol v-for="([prefix, count]) in categoryCards" :key="prefix" cols="12" sm="6" md="4" lg="3">
         <VCard rounded="lg" elevation="0" border class="h-100">
           <VCardText class="pa-5">
             <div class="d-flex align-center justify-space-between mb-3">

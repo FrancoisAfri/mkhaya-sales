@@ -284,7 +284,7 @@ const passwordStrength = computed(() => {
         <VCardText class="pa-5">
           <VForm @submit.prevent="submitAdd">
             <VRow dense>
-              <VCol cols="6">
+              <VCol cols="12" sm="6">
                 <VTextField
                   v-model="addForm.first_name"
                   :label="t('platform_admins_page.field_first_name')"
@@ -294,7 +294,7 @@ const passwordStrength = computed(() => {
                   autofocus
                 />
               </VCol>
-              <VCol cols="6">
+              <VCol cols="12" sm="6">
                 <VTextField
                   v-model="addForm.surname"
                   :label="t('platform_admins_page.field_surname')"

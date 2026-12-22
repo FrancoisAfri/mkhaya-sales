@@ -319,7 +319,7 @@ function navigate(href: string) {
     <!-- ── Language ── -->
     <v-menu location="bottom end" :close-on-content-click="true">
       <template #activator="{ props: menuProps }">
-        <v-btn icon variant="text" density="comfortable" class="nav-action" aria-label="Language" v-bind="menuProps">
+        <v-btn icon variant="text" density="comfortable" class="nav-action d-none d-sm-inline-flex" aria-label="Language" v-bind="menuProps">
           <v-icon size="22">mdi-translate</v-icon>
           <v-tooltip activator="parent" location="bottom">Language</v-tooltip>
         </v-btn>
@@ -345,7 +345,7 @@ function navigate(href: string) {
 
     <!-- ── Theme switcher ── -->
     <v-btn
-      v-if="isAuthenticated" icon variant="text" density="comfortable" class="nav-action"
+      v-if="isAuthenticated" icon variant="text" density="comfortable" class="nav-action d-none d-sm-inline-flex"
       :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
       @click="toggleTheme"
     >
@@ -356,7 +356,7 @@ function navigate(href: string) {
     <!-- ── Support / Help ── (available to every client) -->
     <v-menu v-if="isAuthenticated" location="bottom end" :close-on-content-click="true">
       <template #activator="{ props: menuProps }">
-        <v-btn icon variant="text" density="comfortable" class="nav-action" aria-label="Support" v-bind="menuProps">
+        <v-btn icon variant="text" density="comfortable" class="nav-action d-none d-sm-inline-flex" aria-label="Support" v-bind="menuProps">
           <v-icon size="22">mdi-lifebuoy</v-icon>
           <v-tooltip activator="parent" location="bottom">Support</v-tooltip>
         </v-btn>
@@ -386,7 +386,7 @@ function navigate(href: string) {
     <!-- ── Shortcuts ── -->
     <v-menu v-if="isAuthenticated" location="bottom end" :close-on-content-click="true">
       <template #activator="{ props: menuProps }">
-        <v-btn icon variant="text" density="comfortable" class="nav-action" aria-label="Quick access" v-bind="menuProps">
+        <v-btn icon variant="text" density="comfortable" class="nav-action d-none d-sm-inline-flex" aria-label="Quick access" v-bind="menuProps">
           <v-icon size="22">mdi-view-grid-outline</v-icon>
           <v-tooltip activator="parent" location="bottom">Quick Access</v-tooltip>
         </v-btn>
@@ -416,6 +416,38 @@ function navigate(href: string) {
         <div v-else class="pa-4 text-center text-caption text-medium-emphasis">
           No shortcuts available
         </div>
+      </v-card>
+    </v-menu>
+
+    <!-- ── Phones: language, theme, help and quick access fold into one menu so the bar stays one row ── -->
+    <v-menu v-if="isAuthenticated" location="bottom end" :close-on-content-click="true">
+      <template #activator="{ props: menuProps }">
+        <v-btn icon variant="text" density="comfortable" class="nav-action d-sm-none" aria-label="More" v-bind="menuProps">
+          <v-icon size="22">mdi-dots-vertical</v-icon>
+        </v-btn>
+      </template>
+      <v-card min-width="260" max-width="320" elevation="8" style="max-height: 75vh; overflow-y: auto">
+        <v-list density="comfortable" class="py-1">
+          <v-list-item :prepend-icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'" @click="toggleTheme">
+            <v-list-item-title>{{ isDark ? 'Light mode' : 'Dark mode' }}</v-list-item-title>
+          </v-list-item>
+          <v-divider class="my-1" />
+          <v-list-subheader>Language</v-list-subheader>
+          <v-list-item v-for="lang in availableLanguages" :key="lang.code" :active="currentLang === lang.code" active-color="primary" @click="switchLanguage(lang.code)">
+            <template #prepend><span class="me-3 text-base">{{ lang.flag }}</span></template>
+            <v-list-item-title>{{ lang.label }}</v-list-item-title>
+          </v-list-item>
+          <v-divider class="my-1" />
+          <v-list-subheader>Need help?</v-list-subheader>
+          <v-list-item href="mailto:support@mkhayamk.co.za" prepend-icon="mdi-email-outline" title="Email support" subtitle="support@mkhayamk.co.za" />
+          <v-list-item href="https://hub.mkhayamk.co.za/support" target="_blank" rel="noopener" prepend-icon="mdi-ticket-outline" title="Log a ticket" />
+          <v-list-item href="https://hub.mkhayamk.co.za/support/chat" target="_blank" rel="noopener" prepend-icon="mdi-chat-outline" title="Live chat" />
+          <template v-if="shortcuts.length">
+            <v-divider class="my-1" />
+            <v-list-subheader>Quick access</v-list-subheader>
+            <v-list-item v-for="item in shortcuts" :key="item.href" :href="item.href" prepend-icon="mdi-link" :title="item.title" />
+          </template>
+        </v-list>
       </v-card>
     </v-menu>
 
@@ -552,10 +584,11 @@ function navigate(href: string) {
 }
 
 @media (max-width: 599px) {
-  /* Tighter on the smallest screens, where the row has to share the bar with the brand and the
-     account menu — still 44px, just without the extra gap between them. */
+  /* On a phone the bar keeps one row: search, "more" and notifications only (the rest is in "more"),
+     still 44px targets, without the extra gap between them. */
   .nav-actions {
     column-gap: 0;
+    flex-wrap: nowrap;
   }
 }
 

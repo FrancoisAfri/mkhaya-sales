@@ -400,7 +400,7 @@ function addAnswer() {
 .bi-mentions { display: flex; flex-direction: column; border: 1px solid #EEEEF3; border-radius: 10px; margin-bottom: 6px; overflow: hidden; }
 .bi-mentions button { border: 0; background: #fff; text-align: left; padding: 6px 10px; font-size: 13px; cursor: pointer; } .bi-mentions button:hover { background: #F8F4FD; }
 .bi-mentions small { color: #8A8A99; }
-.bi-filter-toggle { margin: 0 8px 10px; width: calc(100% - 16px); }
+.bi-filter-toggle { margin: 0 8px 10px; width: calc(100% - 16px); min-width: 0 !important; flex: 0 1 auto !important; }
 @media (max-width: 600px) {
   .bi-page { padding: 16px 8px 32px; }
   .bi-title { font-size: 22px; }

@@ -219,3 +219,20 @@ h3.login-title {
     font-size: 18px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+
+/* Every sign-in form's main button is readable: white on the dark button. */
+.authentication-bg form button[type="submit"].btn-primary { color: #fff !important; padding: 12px 16px; }
+
+/* Phones: the page is taller than the screen, so the purple runs its whole length (the text under the form
+   is white), and the form takes the height it needs. */
+@media (max-width: 767px) {
+    div.authentication-bg { position: relative; min-height: 100vh; min-height: 100dvh; background: linear-gradient(to bottom, #5e2b8c, #7a39a8, #29d3a6); }
+    div.authentication-bg #tsparticles, body > canvas[id^="tsparticles"] { display: none !important; }
+    .authentication-bg .login-left, .authentication-bg .login-right { height: auto; }
+    .authentication-bg .login-left { padding: 24px 16px; }
+    .authentication-bg .login-left .w-100 { padding: 22px 20px; }
+    .authentication-bg .login-left .text-center img, .authentication-bg .login-left img[alt$="Logo"] { height: 96px !important; display: block; margin-inline: auto !important; }
+    .authentication-bg .login-right { padding: 16px 16px 40px; }
+    .authentication-bg .login-left form .w-100 { background: none; backdrop-filter: none; padding: 12px 16px; }
+    .authentication-bg .login-left form button.w-100.btn-primary { background: #0b0f14; }
+}

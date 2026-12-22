@@ -77,7 +77,7 @@ function removeAlias(a: any) {
       </div>
     </div>
 
-    <div class="d-flex flex-wrap gap-2 mb-4">
+    <div class="md-tabs d-flex flex-sm-wrap gap-2 mb-4">
       <VChip v-for="r in resources" :key="r.key" :color="r.key === resource ? 'primary' : undefined"
              :variant="r.key === resource ? 'flat' : 'tonal'" @click="router.get(`/sales/master/${r.key}`)">{{ r.label }}</VChip>
     </div>
@@ -111,7 +111,7 @@ function removeAlias(a: any) {
     </VCard>
 
     <VDialog v-model="dialog" max-width="640">
-      <VCard :title="(editing ? 'Edit ' : 'Add ') + definition.label.toLowerCase().replace(/s$/, '')">
+      <VCard :title="(editing ? 'Edit ' : 'Add ') + definition.label.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '')">
         <VCardText>
           <VRow dense>
             <VCol v-for="f in definition.fields" :key="f.key" cols="12" :md="f.type === 'switch' ? 12 : 6">
@@ -154,3 +154,11 @@ function removeAlias(a: any) {
     </VDialog>
   </VContainer>
 </template>
+
+<style scoped>
+/* Phones: the lists are one swipeable row instead of four rows of chips. */
+@media (max-width: 599px) {
+  .md-tabs { overflow-x: auto; padding-bottom: 4px; }
+  .md-tabs > * { flex: 0 0 auto; }
+}
+</style>

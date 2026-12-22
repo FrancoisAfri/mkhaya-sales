@@ -620,6 +620,11 @@ onUnmounted(() => {
     transform: translateY(-2px) scale(1.06);
     box-shadow: 0 10px 32px rgba(45,158,142,0.5), 0 2px 6px rgba(0,0,0,0.18);
 }
+/* Phones: a smaller button tucked into the corner so it covers less of the page. */
+@media (max-width: 599px) {
+    .copilot-trigger { bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); left: 0.75rem; width: 44px; height: 44px; border-radius: 14px; }
+    .trigger-ring { display: none; }
+}
 .copilot-trigger.open {
     background: #ef4444;
     border-radius: 12px;
